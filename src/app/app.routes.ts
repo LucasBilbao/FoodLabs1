@@ -19,7 +19,10 @@ export const routes: Routes = [
       ),
   },
   {
-    path: 'request',
+    path: 'create',
+    loadComponent: () =>
+      import('./pages/create/create.component').then((m) => m.CreateComponent),
+  },
     loadComponent: () =>
       import('./pages/request/request.component').then(
         (m) => m.RequestComponent
