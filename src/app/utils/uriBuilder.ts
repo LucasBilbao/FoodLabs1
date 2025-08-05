@@ -1,26 +1,34 @@
 export class UriBuilder {
   private path: string = '';
-  private parameters: string = '';
+  private queries: string = '';
 
   public setPath(path: string): UriBuilder {
     this.path = path;
     return this;
   }
 
-  public appendParameter(param: string) {
+  public addParameter(param: string) {
     this.path = `${this.path}/${param}`;
     return this;
   }
 
-  public appendQueries<T>(queries: T | any): UriBuilder {
-    this.parameters = Object.entries(queries).reduce(
-      (prev, [key, value]) => (value ? `${prev}${key}=${value}&` : prev),
+  public addQueries<T>(queries: T | any): UriBuilder {
+    const newQueries = Object.entries(queries).reduce(
+      (prev, [key, value]) => `${prev}${key}=${value}&`,
       ''
     );
+
+    this.queries = `${this.queries}${newQueries}`;
+    return this;
+  }
+
+  public addQuery(key: string, value: string | number) {
+    this.queries = `${this.queries}${key}=${value}&`;
+
     return this;
   }
 
   public build() {
-    return `${this.path}?${this.parameters}`;
+    return `${this.path}?${this.queries}`;
   }
 }

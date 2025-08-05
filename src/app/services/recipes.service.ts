@@ -85,9 +85,10 @@ export class RecipesService {
     this.isLoading$$.next(true);
     const uri = new UriBuilder()
       .setPath(ApiPaths.GET_RECIPE)
-      .appendQueries({ id })
+      .addParameter(id)
       .build();
-    this.http.get<RecipeLong>(id).subscribe((recipe: RecipeLong) => {
+
+    this.http.get<RecipeLong>(uri).subscribe((recipe: RecipeLong) => {
       this.recipe$$.next(recipe);
       this.isLoading$$.next(false);
     });
