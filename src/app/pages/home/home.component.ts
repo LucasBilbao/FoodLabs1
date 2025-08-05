@@ -16,7 +16,7 @@ export class HomeComponent implements OnInit {
   public newestRecipes$ = signal<Observable<RecipeShort[] | null>>(of(null));
 
   constructor(private recipesService: RecipesService) {
-    recipesService.getRecipes({ limit: 3, page: 1 });
+    recipesService.getRecipes({ limit: 3, page: 0 });
   }
 
   public ngOnInit(): void {

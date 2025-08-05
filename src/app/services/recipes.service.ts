@@ -56,12 +56,12 @@ export class RecipesService {
   public getRecipes(
     queries: GetRecipesQueries = {
       limit: 12,
-      page: 1,
+      page: 0,
       tags: undefined,
       search: '',
     }
   ) {
-    queries.page = queries.page || 1;
+    queries.page = queries.page || 0;
     queries.limit = queries.limit || 12;
     queries.tags = queries.tags || undefined;
     queries.search = queries.search || '';
@@ -69,7 +69,7 @@ export class RecipesService {
     this.isLoading$$.next(true);
     const uri = new UriBuilder()
       .setPath(ApiPaths.GET_RECIPES)
-      .appendQueries<GetRecipesQueries>(queries)
+      .addQueries<GetRecipesQueries>(queries)
       .build();
     this.http
       .get<RecipesResponse>(uri)
@@ -92,13 +92,5 @@ export class RecipesService {
       this.recipe$$.next(recipe);
       this.isLoading$$.next(false);
     });
-  }
-
-  public generateRecipe(prompt: string = ''): Observable<{ id: string }> {
-    this.isLoading$$.next(true);
-    const uri = new UriBuilder().setPath(ApiPaths.REQUEST_RECIPE).build();
-    return this.http
-      .post<RecipeLong>(uri, { prompt })
-      .pipe(tap(() => this.isLoading$$.next(false)));
   }
 }
