@@ -1,0 +1,102 @@
+@if (isLoading$() | async) {
+<fl-loader />
+} @else {
+<section class="center">
+  <form (submit)="onSubmit($event)" [formGroup]="recipeForm">
+    <fieldset>
+      <legend>Create a recipe</legend>
+      <p>You can create a recipe of your heart's desire!</p>
+
+      <input
+        type="text"
+        formControlName="title"
+        placeholder="This is the recipe of..."
+        id="title"
+      />
+
+      <textarea
+        name="description"
+        id="description"
+        formControlName="description"
+        placeholder="This is a recipe of..."
+        description="#description"
+      ></textarea>
+
+      <label>Ingredients</label>
+      <ul formArrayName="ingredients" class="ingredients">
+        @for (ingredient of ingredients.controls; track trackByIndex(i,
+        ingredient); let i = $index) {
+        <li [formGroupName]="i">
+          <div>
+            <input
+              type="text"
+              formControlName="name"
+              placeholder="Ingredient {{ i + 1 }}"
+            />
+            <input
+              type="text"
+              formControlName="unit"
+              placeholder="Unit (Optional)"
+            />
+            <input
+              type="number"
+              formControlName="quantity"
+              placeholder="Quantity"
+            />
+            <button type="button" (click)="removeIngredient(i)">-</button>
+          </div>
+        </li>
+        }
+      </ul>
+      <button type="button" class="add" (click)="addIngredient()">+</button>
+
+      <label>Instructions</label>
+      <ul formArrayName="instructions" class="instructions">
+        @for (instruction of instructions.controls; track trackByIndex( i,
+        instruction); let i = $index) {
+        <li>
+          <div>
+            <input
+              type="text"
+              [formControlName]="i"
+              placeholder="Instruction {{ i + 1 }}"
+            />
+            <button type="button" (click)="removeInstruction(i)">-</button>
+          </div>
+          @if((instruction.dirty || instruction.value !== '') &&
+          instruction.errors) {
+          <p class="error">
+            An instruction should contain 10 or more characters.
+          </p>
+          }
+        </li>
+        }
+      </ul>
+      <button type="button" class="add" (click)="addInstruction()">+</button>
+
+      <label>Tags</label>
+      <ul formArrayName="tags" class="tags">
+        @for (tag of tags.controls; track trackByIndex(i, tag); let i = $index)
+        {
+        <li>
+          <div>
+            <input
+              type="text"
+              [formControlName]="i"
+              placeholder="Tag {{ i + 1 }}"
+            />
+            <button type="button" (click)="removeTag(i)">-</button>
+          </div>
+          @if((tag.dirty || tag.value !== '') && tag.errors) {
+          <p class="error">A tag should contain 3 or more characters.</p>
+          }
+        </li>
+        }
+      </ul>
+      <button type="button" class="add" (click)="addTag()">+</button>
+
+      <button type="submit" [disabled]="!recipeForm.valid">Send</button>
+    </fieldset>
+  </form>
+</section>
+}

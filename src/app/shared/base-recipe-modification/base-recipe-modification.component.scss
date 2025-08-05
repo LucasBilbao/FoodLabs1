@@ -49,24 +49,40 @@ section.center {
         all: unset;
       }
 
-      ul.ingredients,
-      ul.instructions {
+      ul {
         li {
           display: flex;
-          gap: globals.pxToRem(10);
-          margin-top: globals.pxToRem(20);
+          flex-direction: column;
+          div {
+            display: flex;
+            gap: globals.pxToRem(10);
+            margin-top: globals.pxToRem(20);
 
-          input {
-            & + input {
-              margin-top: 0;
+            input {
+              & + input {
+                margin-top: 0;
+              }
+            }
+
+            button {
+              margin: 0;
+              @include globals.font(40, 20);
+              padding: globals.pxToRem(5) globals.pxToRem(30);
+              width: auto;
             }
           }
 
-          button {
-            margin: 0;
-            @include globals.font(40, 20);
-            padding: globals.pxToRem(5) globals.pxToRem(30);
-            width: auto;
+          p {
+            &.error {
+              // background: #faebec;
+              @include globals.font(14, 16);
+              margin: globals.pxToRem(10) 0 0 0;
+              color: red;
+
+              &:focus {
+                border: globals.pxToRem(1.5) solid globals.$ERROR_RED;
+              }
+            }
           }
         }
       }
@@ -93,6 +109,11 @@ section.center {
 
         &.add {
           @include globals.font(40, 20);
+        }
+
+        &:disabled {
+          cursor: not-allowed;
+          opacity: 0.6;
         }
       }
     }
