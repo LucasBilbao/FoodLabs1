@@ -1,15 +1,15 @@
-import {Ingredient} from './ingredient.interface';
-import {Tag} from './tag.interface';
+import { Ingredient } from './ingredient.interface';
+import { Tag } from './tag.interface';
 
 export interface RecipeShort {
-  id: string
+  id: number;
   title: string;
   description: string;
   imgUrl: string;
   tags: Tag[];
 }
 
-export interface RecipeLong extends RecipeShort{
+export interface RecipeLong extends RecipeShort {
   ingredients: Ingredient[];
   instructions: string[];
 }
