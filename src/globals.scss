@@ -1,5 +1,6 @@
 $PX_SIZE: 16;
 $MAIN_COLOR: #3bb77e;
+$ERROR_RED: #ea1919;
 
 @function calcFontSizeInRem($font_size_px) {
   @return calc($font_size_px / $PX_SIZE);
