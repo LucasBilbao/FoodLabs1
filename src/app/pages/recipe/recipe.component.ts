@@ -10,15 +10,7 @@ import { IngredientComponent } from '../../components/ingredient/ingredient.comp
 import { RecipesFacade } from '../../facades/recipes.facade';
 import { LoaderComponent } from '../../components/loader/loader.component';
 import { MatIconModule } from '@angular/material/icon';
-import {
-  MAT_DIALOG_DATA,
-  MatDialog,
-  MatDialogActions,
-  MatDialogClose,
-  MatDialogContent,
-  MatDialogRef,
-  MatDialogTitle,
-} from '@angular/material/dialog';
+import { MatDialog } from '@angular/material/dialog';
 import { DialogComponent } from '../../components/dialog/dialog.component';
 
 @Component({

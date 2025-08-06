@@ -1,15 +1,13 @@
 import { Component, inject, signal } from '@angular/core';
 import {
   MAT_DIALOG_DATA,
-  MatDialog,
   MatDialogActions,
-  MatDialogClose,
   MatDialogContent,
   MatDialogRef,
   MatDialogTitle,
 } from '@angular/material/dialog';
 import { DialogData } from '../../interfaces/dialogData.interface';
-import { MatButton, MatButtonModule } from '@angular/material/button';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'fl-dialog',
@@ -17,7 +15,6 @@ import { MatButton, MatButtonModule } from '@angular/material/button';
     MatDialogContent,
     MatDialogTitle,
     MatDialogActions,
-    MatDialogClose,
     MatButtonModule,
   ],
   templateUrl: './dialog.component.html',
