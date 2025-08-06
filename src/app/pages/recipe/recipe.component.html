@@ -1,9 +1,16 @@
 @if (isLoading$() | async) {
-  <fl-loader />
-}
-@if ( recipe$() | async; as recipe ) {
+<fl-loader />
+} @if ( recipe$() | async; as recipe ) {
 <fl-bg [bgImg]="recipe.imgUrl" [title]="recipe.title" />
-<article class="center" >
+<article class="center">
+  <section class="actions">
+    <a [routerLink]="['/edit', recipe.id]">
+      <mat-icon>edit</mat-icon>
+    </a>
+    <button (click)="openDialog(recipe.id, recipe.title)">
+      <mat-icon>delete</mat-icon>
+    </button>
+  </section>
   <section>
     <h3>Ingredients</h3>
     <ul>
@@ -32,4 +39,3 @@
   </section>
 </article>
 }
-

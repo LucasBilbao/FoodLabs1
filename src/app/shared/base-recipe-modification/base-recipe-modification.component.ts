@@ -29,27 +29,10 @@ export class BaseRecipeModificationComponent
       Validators.required,
       Validators.minLength(10),
     ]),
-    ingredients: new FormArray(
-      [
-        new FormGroup({
-          quantity: new FormControl('', [Validators.required]),
-          unit: new FormControl(''),
-          name: new FormControl('', [
-            Validators.required,
-            Validators.minLength(2),
-          ]),
-        }),
-      ],
-      [Validators.minLength(1)]
-    ),
-    instructions: new FormArray(
-      [new FormControl('', [Validators.required, Validators.minLength(10)])],
-      [Validators.minLength(1)]
-    ),
-    tags: new FormArray(
-      [new FormControl('', [Validators.required, Validators.minLength(3)])],
-      [Validators.minLength(1)]
-    ),
+    imgUrl: new FormControl('', [Validators.minLength(10)]),
+    ingredients: new FormArray([], [Validators.minLength(1)]),
+    instructions: new FormArray([], [Validators.minLength(1)]),
+    tags: new FormArray([], [Validators.minLength(1)]),
   });
 
   constructor(private recipesFacade: RecipesFacade) {
@@ -76,7 +59,7 @@ export class BaseRecipeModificationComponent
     return this.recipeForm.get('tags') as FormArray;
   }
 
-  public trackByIndex(index: number, item: any): any {
+  public trackByIndex(_: number, item: any): any {
     return item;
   }
 
@@ -108,7 +91,7 @@ export class BaseRecipeModificationComponent
 
   public addTag(tag: string = ''): void {
     this.tags.push(
-      new FormControl(tag, [Validators.required, Validators.minLength(10)])
+      new FormControl(tag, [Validators.required, Validators.minLength(3)])
     );
   }
 

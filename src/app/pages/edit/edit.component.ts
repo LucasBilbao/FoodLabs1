@@ -8,7 +8,7 @@ import { RecipesService } from '../../services/recipes.service';
 import { RecipesFacade } from '../../facades/recipes.facade';
 import { Observable, of } from 'rxjs';
 import { RecipeLong } from '../../interfaces/recipe.interface';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'fl-edit',
@@ -30,19 +30,44 @@ export class EditComponent
   private readonly recipe$ = signal<Observable<RecipeLong | null>>(of(null));
 
   constructor(
+    private recipesService: RecipesService,
+    private router: Router,
     recipesFacade: RecipesFacade,
-    activatedRoute: ActivatedRoute,
-    private recipesService: RecipesService
+    activatedRoute: ActivatedRoute
   ) {
     super(recipesFacade);
+    this.recipe$.set(this.recipesService.recipe$);
+
     this.addSubscription(
       activatedRoute.params.subscribe(({ id }) => {
-        // this.recipesService.getRecipe(id);
+        this.recipesService.getRecipe(id);
       })
     );
   }
 
   public override ngOnInit(): void {
     super.ngOnInit();
+
+    this.addSubscription(
+      this.recipe$().subscribe(this.populateForm.bind(this))
+    );
+  }
+
+  private populateForm(recipe: RecipeLong | null): void {
+    if (recipe === null) {
+      return;
+    }
+
+    this.recipeForm.get('title')?.setValue(recipe.title);
+    this.recipeForm.get('description')?.setValue(recipe.description);
+    this.recipeForm.get('imgUrl')?.setValue(recipe.imgUrl);
+
+    recipe.ingredients.forEach(({ name, unit, quantity }) =>
+      this.addIngredient(name, unit, quantity)
+    );
+
+    recipe.instructions.forEach(this.addInstruction.bind(this));
+
+    recipe.tags.forEach(this.addTag.bind(this));
   }
 }

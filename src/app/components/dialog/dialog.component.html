@@ -1,0 +1,9 @@
+<h2 mat-dialog-title>Are you sure you want to delete this recipe?</h2>
+<mat-dialog-content>
+  <h3>You are about to delete "{{ title() }}"</h3>
+  <p>ID: {{ id() }}</p>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button mat-raised-button (click)="close()">Cancel</button>
+  <button mat-raised-button cdkFocusInitial class="confirm">Delete</button>
+</mat-dialog-actions>

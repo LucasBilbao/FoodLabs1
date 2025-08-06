@@ -22,6 +22,13 @@
         description="#description"
       ></textarea>
 
+      <input
+        type="text"
+        formControlName="imgUrl"
+        placeholder="Recipe image url"
+        id="imgUrl"
+      />
+
       <label>Ingredients</label>
       <ul formArrayName="ingredients" class="ingredients">
         @for (ingredient of ingredients.controls; track trackByIndex(i,

@@ -6,7 +6,7 @@ export interface RecipeShort {
   title: string;
   description: string;
   imgUrl: string;
-  tags: Tag[];
+  tags: string[];
 }
 
 export interface RecipeLong extends RecipeShort {

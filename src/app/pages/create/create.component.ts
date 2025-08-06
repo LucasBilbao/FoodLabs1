@@ -29,4 +29,22 @@ import { BaseRecipeModificationComponent } from '../../shared/base-recipe-modifi
   styleUrl:
     '../../shared/base-recipe-modification/base-recipe-modification.component.scss',
 })
-export class CreateComponent extends BaseRecipeModificationComponent {}
+export class CreateComponent
+  extends BaseRecipeModificationComponent
+  implements OnInit
+{
+  constructor(
+    private recipesService: RecipesService,
+    recipesFacade: RecipesFacade
+  ) {
+    super(recipesFacade);
+  }
+
+  public override ngOnInit(): void {
+    super.ngOnInit();
+
+    this.addIngredient();
+    this.addInstruction();
+    this.addTag();
+  }
+}

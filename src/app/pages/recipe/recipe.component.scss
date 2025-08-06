@@ -25,5 +25,25 @@ article.center {
       margin-top: globals.pxToRem(28);
       text-indent: globals.pxToRem(40);
     }
+
+    &.actions {
+      display: flex;
+      justify-content: end;
+
+      column-gap: globals.pxToRem(15);
+
+      button {
+        color: red;
+      }
+
+      & > * {
+        padding: globals.pxToRem(10);
+        border-radius: globals.pxToRem(20);
+
+        &:hover {
+          background: #d4d4d44f;
+        }
+      }
+    }
   }
 }
