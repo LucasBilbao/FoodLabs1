@@ -19,6 +19,7 @@ import { ModifyRecipe, RecipeLong } from '../../interfaces/recipe.interface';
 import { Ingredient } from '../../interfaces/ingredient.interface';
 import { ModifyRecipeMethod } from '../../utils/modifyRecipeMethod.enum';
 import { ApiPaths } from '../../utils/ApiPaths.enum';
+import { UriBuilder } from '../../utils/uriBuilder';
 
 @Component({
   selector: 'fl-create',
@@ -66,7 +67,11 @@ export class CreateComponent
     } as ModifyRecipe;
 
     this.recipesService
-      .modifyRecipe(ModifyRecipeMethod.CREATE, ApiPaths.CREATE_RECIPE, recipe)
+      .modifyRecipe(
+        ModifyRecipeMethod.CREATE,
+        new UriBuilder().setPath(ApiPaths.CREATE_RECIPE).build(),
+        recipe
+      )
       .subscribe(({ id }) => {
         this.router.navigate(['/recipe', id]);
       });

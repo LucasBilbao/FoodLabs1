@@ -7,7 +7,7 @@ export class UriBuilder {
     return this;
   }
 
-  public addParameter(param: string) {
+  public addParameter(param: any): UriBuilder {
     this.path = `${this.path}/${param}`;
     return this;
   }
@@ -22,7 +22,7 @@ export class UriBuilder {
     return this;
   }
 
-  public addQuery(key: string, value: string | number) {
+  public addQuery(key: string, value: string | number): UriBuilder {
     this.queries = `${this.queries}${key}=${value}&`;
 
     return this;

@@ -12,6 +12,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Ingredient } from '../../interfaces/ingredient.interface';
 import { ModifyRecipeMethod } from '../../utils/modifyRecipeMethod.enum';
 import { ApiPaths } from '../../utils/ApiPaths.enum';
+import { UriBuilder } from '../../utils/uriBuilder';
 
 @Component({
   selector: 'fl-edit',
@@ -91,7 +92,10 @@ export class EditComponent
     this.recipesService
       .modifyRecipe(
         ModifyRecipeMethod.UPDATE,
-        `${ApiPaths.UPDATE_RECIPE}/${this.id()}`,
+        new UriBuilder()
+          .setPath(ApiPaths.UPDATE_RECIPE)
+          .addParameter(this.id())
+          .build(),
         recipe
       )
       .subscribe(({ id }) => {

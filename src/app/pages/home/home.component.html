@@ -1,3 +1,6 @@
+@if (isLoading$() | async) {
+<fl-loader />
+} @else {
 <fl-bg />
 <section class="center">
   <h1>Newest Recipes</h1>
@@ -5,3 +8,4 @@
   <fl-recipe-cards [recipes]="recipes" />
   }
 </section>
+}

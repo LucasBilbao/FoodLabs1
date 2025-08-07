@@ -32,7 +32,8 @@ export class RecipeComponent
 {
   public recipe$ = signal<Observable<RecipeLong | null>>(of(null));
   public isLoading$ = signal<Observable<boolean>>(of(false));
-  readonly dialog = inject(MatDialog);
+  private readonly dialog = inject(MatDialog);
+  private id = signal<number | null>(null);
 
   constructor(
     private recipesService: RecipesService,
@@ -53,12 +54,8 @@ export class RecipeComponent
   }
 
   public openDialog(id: number, title: string): void {
-    const dialogRef = this.dialog.open(DialogComponent, {
+    this.dialog.open(DialogComponent, {
       data: { id, title },
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      console.log('The dialog was closed');
     });
   }
 }

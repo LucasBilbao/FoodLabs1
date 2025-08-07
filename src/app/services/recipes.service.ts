@@ -145,4 +145,23 @@ export class RecipesService {
         })
       );
   }
+
+  public deleteRecipeById(id: number): Observable<void> {
+    this.isLoading$ = true;
+
+    return this.http
+      .delete<void>(
+        new UriBuilder()
+          .setPath(ApiPaths.DELETE_RECIPE)
+          .addParameter(id.toString())
+          .build()
+      )
+      .pipe(
+        catchError((error) => {
+          console.error('Error deleting recipe:', error);
+          this.isLoading$ = false;
+          return [];
+        })
+      );
+  }
 }
