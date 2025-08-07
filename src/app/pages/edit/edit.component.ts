@@ -7,8 +7,11 @@ import { BaseRecipeModificationComponent } from '../../shared/base-recipe-modifi
 import { RecipesService } from '../../services/recipes.service';
 import { RecipesFacade } from '../../facades/recipes.facade';
 import { Observable, of } from 'rxjs';
-import { RecipeLong } from '../../interfaces/recipe.interface';
+import { ModifyRecipe, RecipeLong } from '../../interfaces/recipe.interface';
 import { ActivatedRoute, Router } from '@angular/router';
+import { Ingredient } from '../../interfaces/ingredient.interface';
+import { ModifyRecipeMethod } from '../../utils/modifyRecipeMethod.enum';
+import { ApiPaths } from '../../utils/ApiPaths.enum';
 
 @Component({
   selector: 'fl-edit',
@@ -28,6 +31,7 @@ export class EditComponent
   implements OnInit
 {
   private readonly recipe$ = signal<Observable<RecipeLong | null>>(of(null));
+  private readonly id = signal<number | null>(null);
 
   constructor(
     private recipesService: RecipesService,
@@ -40,6 +44,7 @@ export class EditComponent
 
     this.addSubscription(
       activatedRoute.params.subscribe(({ id }) => {
+        this.id.set(id);
         this.recipesService.getRecipe(id);
       })
     );
@@ -69,5 +74,30 @@ export class EditComponent
     recipe.instructions.forEach(this.addInstruction.bind(this));
 
     recipe.tags.forEach(this.addTag.bind(this));
+  }
+
+  public override onSubmit(event: Event): boolean {
+    if (!super.onSubmit(event)) {
+      return false;
+    }
+
+    const recipe: ModifyRecipe = {
+      ...this.recipeForm.value,
+      ingredients: this.ingredients.value as Ingredient[],
+      instructions: this.instructions.value as string[],
+      tags: this.tags.value as string[],
+    } as ModifyRecipe;
+
+    this.recipesService
+      .modifyRecipe(
+        ModifyRecipeMethod.UPDATE,
+        `${ApiPaths.UPDATE_RECIPE}/${this.id()}`,
+        recipe
+      )
+      .subscribe(({ id }) => {
+        this.router.navigate(['/recipe', id]);
+      });
+
+    return true;
   }
 }

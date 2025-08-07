@@ -1,14 +1,23 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import {
+  ModifyRecipe,
   RecipeLong,
   RecipeShort,
   RecipesResponse,
 } from '../interfaces/recipe.interface';
-import { BehaviorSubject, debounceTime, Observable, Subject, tap } from 'rxjs';
+import {
+  BehaviorSubject,
+  catchError,
+  debounceTime,
+  Observable,
+  Subject,
+  tap,
+} from 'rxjs';
 import { UriBuilder } from '../utils/uriBuilder';
 import { GetRecipesQueries } from '../interfaces/getRecipesQueries.interface';
 import { ApiPaths } from '../utils/ApiPaths.enum';
+import { ModifyRecipeMethod } from '../utils/modifyRecipeMethod.enum';
 
 @Injectable({
   providedIn: 'root',
@@ -45,6 +54,10 @@ export class RecipesService {
     return this.recipe$$.asObservable();
   }
 
+  public set recipe$(value: RecipeLong) {
+    this.recipe$$.next(value);
+  }
+
   public get total$(): Observable<number> {
     return this.total$$.asObservable();
   }
@@ -66,31 +79,70 @@ export class RecipesService {
     queries.tags = queries.tags || undefined;
     queries.search = queries.search || '';
 
-    this.isLoading$$.next(true);
+    this.isLoading$ = true;
     const uri = new UriBuilder()
       .setPath(ApiPaths.GET_RECIPES)
       .addQueries<GetRecipesQueries>(queries)
       .build();
     this.http
       .get<RecipesResponse>(uri)
-      .pipe(debounceTime(1000))
+      .pipe(
+        catchError((error) => {
+          console.error('Error fetching recipes:', error);
+          this.isLoading$ = false;
+          return [];
+        })
+      )
       .subscribe(({ recipes, total }) => {
-        this.isLoading$$.next(false);
-        this.recipes$$.next(recipes);
-        this.total$$.next(total);
+        this.isLoading$ = false;
+        this.recipes$ = recipes;
+        this.total$ = total;
       });
   }
 
   public getRecipe(id: string): void {
-    this.isLoading$$.next(true);
+    this.isLoading$ = true;
     const uri = new UriBuilder()
       .setPath(ApiPaths.GET_RECIPE)
       .addParameter(id)
       .build();
 
-    this.http.get<RecipeLong>(uri).subscribe((recipe: RecipeLong) => {
-      this.recipe$$.next(recipe);
-      this.isLoading$$.next(false);
-    });
+    this.http
+      .get<RecipeLong>(uri)
+      .pipe(
+        catchError((error) => {
+          console.error('Error fetching recipes:', error);
+          this.isLoading$ = false;
+          return [];
+        })
+      )
+      .subscribe((recipe: RecipeLong) => {
+        this.recipe$ = recipe;
+        this.isLoading$ = false;
+      });
+  }
+
+  public modifyRecipe(
+    method: ModifyRecipeMethod,
+    path: string,
+    recipe: ModifyRecipe
+  ): Observable<RecipeLong> {
+    this.isLoading$ = true;
+
+    return this.http
+      .request<RecipeLong>(method, path, {
+        body: recipe,
+      })
+      .pipe(
+        catchError((error) => {
+          console.error('Error fetching recipes:', error);
+          this.isLoading$ = false;
+          return [];
+        }),
+        tap((recipe: RecipeLong) => {
+          this.recipe$ = recipe;
+          this.isLoading$ = false;
+        })
+      );
   }
 }

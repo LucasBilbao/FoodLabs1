@@ -15,6 +15,10 @@ import {
 } from '@angular/forms';
 import { Router } from '@angular/router';
 import { BaseRecipeModificationComponent } from '../../shared/base-recipe-modification/base-recipe-modification.component';
+import { ModifyRecipe, RecipeLong } from '../../interfaces/recipe.interface';
+import { Ingredient } from '../../interfaces/ingredient.interface';
+import { ModifyRecipeMethod } from '../../utils/modifyRecipeMethod.enum';
+import { ApiPaths } from '../../utils/ApiPaths.enum';
 
 @Component({
   selector: 'fl-create',
@@ -35,6 +39,7 @@ export class CreateComponent
 {
   constructor(
     private recipesService: RecipesService,
+    private router: Router,
     recipesFacade: RecipesFacade
   ) {
     super(recipesFacade);
@@ -46,5 +51,26 @@ export class CreateComponent
     this.addIngredient();
     this.addInstruction();
     this.addTag();
+  }
+
+  public override onSubmit(event: Event): boolean {
+    if (!super.onSubmit(event)) {
+      return false;
+    }
+
+    const recipe: ModifyRecipe = {
+      ...this.recipeForm.value,
+      ingredients: this.ingredients.value as Ingredient[],
+      instructions: this.instructions.value as string[],
+      tags: this.tags.value as string[],
+    } as ModifyRecipe;
+
+    this.recipesService
+      .modifyRecipe(ModifyRecipeMethod.CREATE, ApiPaths.CREATE_RECIPE, recipe)
+      .subscribe(({ id }) => {
+        this.router.navigate(['/recipe', id]);
+      });
+
+    return true;
   }
 }

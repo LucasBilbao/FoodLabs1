@@ -43,8 +43,15 @@ export class BaseRecipeModificationComponent
     this.isLoading$.set(this.recipesFacade.isLoading$);
   }
 
-  public onSubmit(event: Event): void {
+  public onSubmit(event: Event): boolean {
     event.preventDefault();
+
+    if (this.recipeForm.invalid) {
+      console.error('Form is invalid', this.recipeForm.errors);
+      return false;
+    }
+
+    return true;
   }
 
   public get ingredients(): FormArray {

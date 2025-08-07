@@ -1,5 +1,4 @@
 import { Ingredient } from './ingredient.interface';
-import { Tag } from './tag.interface';
 
 export interface RecipeShort {
   id: number;
@@ -17,4 +16,13 @@ export interface RecipeLong extends RecipeShort {
 export interface RecipesResponse {
   recipes: RecipeShort[];
   total: number;
+}
+
+export interface ModifyRecipe {
+  title: string;
+  description: string;
+  imgUrl: string;
+  tags: string[];
+  ingredients: Ingredient[];
+  instructions: string[];
 }
