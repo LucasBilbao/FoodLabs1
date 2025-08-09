@@ -50,10 +50,10 @@ export class SearchResultsComponent
         }
         const { search } = this.activatedRoute.snapshot.queryParams;
 
-        this.pageIndex.set(pageNum + 1);
+        this.pageIndex.set(pageNum);
         this.recipesService.getRecipes({
           page: pageNum,
-          tags: finalTags,
+          tags: finalTags ?? '',
           search,
         });
       })

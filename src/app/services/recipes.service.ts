@@ -70,13 +70,13 @@ export class RecipesService {
     queries: GetRecipesQueries = {
       limit: 12,
       page: 0,
-      tags: undefined,
+      tags: '',
       search: '',
     }
   ) {
     queries.page = queries.page || 0;
     queries.limit = queries.limit || 12;
-    queries.tags = queries.tags || undefined;
+    queries.tags = queries.tags || '';
     queries.search = queries.search || '';
 
     this.isLoading$ = true;

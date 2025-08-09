@@ -13,6 +13,10 @@ export class TruncatePipe implements PipeTransform {
       return value;
     }
 
+    if (!value || value.length <= size) {
+      return value;
+    }
+
     return `${value.slice(0, size)}...`;
   }
 }
