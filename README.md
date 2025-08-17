@@ -1,6 +1,7 @@
 # FoodLabs
 
-Discover, create, and explore recipes like never before with our intelligent recipe application. Users can generate personalized recipes by simply describing what they want—our AI instantly crafts detailed, step-by-step instructions. The app also features AI-enhanced search, allowing users to find recipes more accurately through natural language queries, dietary preferences, available ingredients, or desired cuisine. Whether you're an experienced chef or a home cook, our app brings creativity and convenience to your kitchen.
+FoodLabs is a modern recipe-sharing and management platform designed to make cooking easier, more creative, and more collaborative. It lets users browse, search, and filter through a wide variety of recipes, while also giving them the ability to create and store their own. Each recipe can include detailed instructions, ingredients with precise measurements, and images to make following along simple.
+Beyond just being a recipe catalog, FoodLabs focuses on usability — you can quickly find what you’re looking for with smart search, organize recipes by tags, and update them as your cooking evolves. The app is built with a clean and intuitive design, making it easy for home cooks and food enthusiasts alike to experiment, share, and discover new ideas in the kitchen.
 
 ## Technologies
 
