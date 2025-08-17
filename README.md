@@ -1,4 +1,4 @@
-# [FoodLabs](https://lucasbilbao.github.io/FoodLabs)
+# FoodLabs
 
 Discover, create, and explore recipes like never before with our intelligent recipe application. Users can generate personalized recipes by simply describing what they want—our AI instantly crafts detailed, step-by-step instructions. The app also features AI-enhanced search, allowing users to find recipes more accurately through natural language queries, dietary preferences, available ingredients, or desired cuisine. Whether you're an experienced chef or a home cook, our app brings creativity and convenience to your kitchen.
 
@@ -17,7 +17,7 @@ Discover, create, and explore recipes like never before with our intelligent rec
 Clone repository with `ssh`:
 
 ```shell
-git clone git@github.com:LucasBilbao/FoodLabs.git
+git clone git@autocode.git.epam.com:lucasbm789/FoodLabs.git
 ```
 
 OR
@@ -25,7 +25,7 @@ OR
 Clone repository with `http`:
 
 ```shell
-git clone https://github.com/LucasBilbao/FoodLabs.git
+git clone https://autocode.git.epam.com/lucasbm789/FoodLabs.git
 ```
 
 Install node dependencies:
@@ -41,10 +41,6 @@ npm start
 ```
 
 Go to the application running locally here: http://localhost:5000/
-
-## Deployed application
-
-This website is hosted on github with gh-pages, follow this url. ([FoodLabs](https://lucasbilbao.github.io/FoodLabs))
 
 ## Supported devices
 
