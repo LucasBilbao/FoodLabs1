@@ -4,9 +4,12 @@
 } @else {
 <section class="center">
   <h1>Results</h1>
-  @if ( recipes$() | async; as recipes ) {
+  @if ( recipes$() | async; as recipes ) { @if (recipes.length > 0) {
   <fl-recipe-cards [recipes]="recipes" />
-  }
+  } @else {
+  <h2>No Recipes Found!</h2>
+  <a [routerLink]="['/create']"> Create a new recipe just the way you like. </a>
+  } }
 </section>
 @if ( total$() | async; as total ) {
 <mat-paginator

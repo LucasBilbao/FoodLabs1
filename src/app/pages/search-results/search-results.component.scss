@@ -7,6 +7,21 @@
       text-align: center;
       @include globals.font(39, 43, bold);
     }
+    h2 {
+      text-align: center;
+      @include globals.font(26, 30, bold);
+      margin-top: globals.pxToRem(30);
+    }
+    a {
+      display: block;
+      margin-top: globals.pxToRem(20);
+      @include globals.font(16, 20, bold);
+      color: globals.$MAIN_COLOR;
+      text-align: center;
+      &:hover {
+        text-decoration: underline;
+      }
+    }
   }
 
   mat-paginator {

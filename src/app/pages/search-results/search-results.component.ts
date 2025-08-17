@@ -5,7 +5,7 @@ import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { RecipesService } from '../../services/recipes.service';
 import { Observable, of } from 'rxjs';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { BaseSubscribableComponent } from '../../shared/base-subscribable.component';
 import { TagsComponent } from '../../components/tags/tags.component';
 import { RecipesFacade } from '../../facades/recipes.facade';
@@ -19,6 +19,7 @@ import { LoaderComponent } from '../../components/loader/loader.component';
     CommonModule,
     TagsComponent,
     LoaderComponent,
+    RouterLink,
   ],
   templateUrl: './search-results.component.html',
   styleUrl: './search-results.component.scss',
